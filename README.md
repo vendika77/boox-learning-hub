@@ -17,3 +17,6 @@ Roadmap: v0.2 graded reader, licensed offline dictionary, grammar; v0.3 library 
 
 ## Browser testing
 Run python3 scripts/icons.py, npm install, npx playwright install chromium, npm run test:browser. Chromium tests cover offline reload, persistence, language, cards and backup. This is not physical BOOX testing. PNG icons are generated deterministically during CI and deployment. Playwright is dev-only; no runtime network dependency. Checkout/setup-node moved to v5; Pages actions retained pending compatibility review. Dependency lockfile not yet committed.
+
+## CI compatibility and dependency audit
+CI uses Ubuntu 24.04 explicitly after Ubuntu 26.04 failed with Playwright 1.51.1. Playwright updated to 1.56.1 as a compatibility/security baseline, not a claim of latest version. npm audit gates high/critical advisories; generated lockfile is uploaded for review and subsequent commit. Until committed, installs are not fully reproducible. Unit tests run before browser setup. Physical device testing remains required.
