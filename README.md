@@ -5,6 +5,12 @@ Run `python3 -m http.server 8000` and open http://localhost:8000. Open once onli
 
 Tests: `node --test tests/*.test.mjs` and `node --check app.mjs && node --check sw.js`. Device and offline browser tests remain required.
 
-Pages: Settings > Pages > Source > GitHub Actions. Run CI and Pages. Release only after checks pass.
+Pages: Settings > Pages > Source > GitHub Actions. Then Actions > Deploy Pages > Run workflow (main). For automatic deployment, create repository Actions variable PAGES_ENABLED=true. CI is independent; skipped deployment is not a successful release. Release only after CI, deployment and device smoke tests pass.
 
 Roadmap: v0.2 graded reader, licensed offline dictionary, grammar; v0.3 library and knowledge base; v0.4 optional AI and speech. MIT license.
+
+## Release checklist
+- CI passes on release commit; Pages deployment succeeds and URL serves the app.
+- On BOOX/Android: load online, reload offline, create/review card, write journal, switch language, export/import backup and reload to verify persistence.
+- Verify installability on target browser, readable contrast, touch targets and no unexpected network requests.
+- Known limitations: unencrypted localStorage, SVG-only icon, no browser automation yet, no physical-button integration. Backup validation accepts arbitrary date-map keys; tighten before stable release. GitHub Pages activation requires administrator configuration.
