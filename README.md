@@ -13,4 +13,7 @@ Roadmap: v0.2 graded reader, licensed offline dictionary, grammar; v0.3 library 
 - CI passes on release commit; Pages deployment succeeds and URL serves the app.
 - On BOOX/Android: load online, reload offline, create/review card, write journal, switch language, export/import backup and reload to verify persistence.
 - Verify installability on target browser, readable contrast, touch targets and no unexpected network requests.
-- Known limitations: unencrypted localStorage, SVG-only icon, no browser automation yet, no physical-button integration. Backup validation accepts arbitrary date-map keys; tighten before stable release. GitHub Pages activation requires administrator configuration.
+- Known limitations: unencrypted localStorage, no physical-button integration. GitHub Pages activation requires administrator configuration.
+
+## Browser testing
+Run python3 scripts/icons.py, npm install, npx playwright install chromium, npm run test:browser. Chromium tests cover offline reload, persistence, language, cards and backup. This is not physical BOOX testing. PNG icons are generated deterministically during CI and deployment. Playwright is dev-only; no runtime network dependency. Checkout/setup-node moved to v5; Pages actions retained pending compatibility review. Dependency lockfile not yet committed.

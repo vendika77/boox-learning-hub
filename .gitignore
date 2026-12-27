@@ -1,0 +1,6 @@
+node_modules/
+playwright-report/
+test-results/
+dist/
+icon-192.png
+icon-512.png
