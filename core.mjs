@@ -1,0 +1,4 @@
+export const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+export const fresh=()=>({lang:'id',tasks:{},cards:[],notes:{}});
+export function review(card,known,now=Date.now()){const interval=known?Math.min(365,Math.max(1,(card.interval||0)*2)):0;return {...card,interval,due:now+(known?interval*86400000:600000)};}
+export function validate(s){return !!(s&&['id','en'].includes(s.lang)&&s.tasks&&typeof s.tasks==='object'&&!Array.isArray(s.tasks)&&Object.values(s.tasks).every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==='boolean'))&&Array.isArray(s.cards)&&s.cards.every(c=>c&&typeof c.front==='string'&&typeof c.back==='string'&&Number.isFinite(c.due)&&Number.isFinite(c.interval)&&c.interval>=0)&&s.notes&&typeof s.notes==='object'&&!Array.isArray(s.notes)&&Object.values(s.notes).every(v=>typeof v==='string'));}
