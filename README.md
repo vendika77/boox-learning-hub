@@ -5,7 +5,7 @@ Run `python3 -m http.server 8000` and open http://localhost:8000. Open once onli
 
 Tests: `node --test tests/*.test.mjs` and `node --check app.mjs && node --check sw.js`. Device and offline browser tests remain required.
 
-Pages: Settings > Pages > Source > GitHub Actions. Then Actions > Deploy Pages > Run workflow (main). For automatic deployment, create repository Actions variable PAGES_ENABLED=true. CI is independent; skipped deployment is not a successful release. Release only after CI, deployment and device smoke tests pass.
+Pages: Settings > Pages > Source > GitHub Actions. Then Actions > Deploy Pages > Run workflow (main). Pushes to main now trigger automatic deployment; manual dispatch remains available. CI is independent; skipped deployment is not a successful release. Release only after CI, deployment and device smoke tests pass.
 
 Roadmap: v0.2 graded reader, licensed offline dictionary, grammar; v0.3 library and knowledge base; v0.4 optional AI and speech. MIT license.
 
